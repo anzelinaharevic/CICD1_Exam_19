@@ -2,10 +2,8 @@ package atu.ie.cicd1_exam_19;
 
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.http.server.DelegatingServerHttpResponse;
+import org.springframework.web.bind.annotation.*;
 
 import java.net.URI;
 import java.util.Optional;
@@ -33,5 +31,17 @@ public class Controller {
         return ResponseEntity
                 .created(URI.create("/api/attendee" + created.getTicketCode()))
                 .body(created);
+    }
+
+    @PutMapping
+    public ResponseEntity<Attendee>
+    Optional<Attendee> maybeAttendee =service.update(Attendee);
+    if(maybeAttendee.isPresent()))
+
+    {
+        return ResponseEntity.ok(maybeAttendee.getbuild());
+    }
+    else{
+        responseEntity
     }
 }
