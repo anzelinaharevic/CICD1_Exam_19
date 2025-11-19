@@ -32,5 +32,16 @@ public class Service {
         store.add(p);
         return p;
     }
-
+    public Optional<Attendee> update(Attendee attendee){
+        Optional<Attendee> maybeAttendee = findByCode(Attendee.getticketCode());
+        if(maybeAttendee.isPresent()) {
+            Attendee update = maybeAttendee.get();
+            update.setAttendeeName(attendee.getAttendeeName());
+            update.setEmail(attendee.getEmail());
+            return Optional.of(update);
+        }
+        else {
+            return Optional.empty();
+        }
+    }
 }
